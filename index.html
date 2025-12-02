@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Mini Tools Online</title>
+    <style>
+        body { font-family: Arial; margin: 20px; background:#f1f1f1; }
+        h1 { text-align:center; }
+        .tool { background:white; padding:20px; margin:20px auto; width: 300px; border-radius:8px; }
+        button { margin-top:10px; padding:5px 10px; }
+        input, textarea { width:100%; padding:5px; margin-top:5px; }
+        .ad { text-align:center; margin:20px; padding:10px; border:1px solid #ccc; background:#fff; }
+    </style>
+</head>
+<body>
+
+<h1>Mini Tools Online</h1>
+
+<div class="tool">
+    <h3>Kalkulator</h3>
+    <input type="number" id="calc_a" placeholder="Angka 1">
+    <input type="number" id="calc_b" placeholder="Angka 2">
+    <button onclick="document.getElementById('calc_res').innerText = Number(calc_a.value)+Number(calc_b.value)">Jumlahkan</button>
+    <p id="calc_res"></p>
+</div>
+
+<div class="tool">
+    <h3>QR Code Generator</h3>
+    <input type="text" id="qr_text" placeholder="Tulis teks">
+    <button onclick="generateQR()">Generate QR</button>
+    <div id="qr"></div>
+</div>
+
+<div class="tool">
+    <h3>Convert Teks ke Base64</h3>
+    <textarea id="txt_input" placeholder="Tulis teks"></textarea>
+    <button onclick="document.getElementById('txt_base64').innerText = btoa(txt_input.value)">Convert</button>
+    <p id="txt_base64"></p>
+</div>
+
+<!-- Slot Iklan -->
+<div class="ad">
+    [Iklan AdSense di sini]
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script>
+function generateQR() {
+    const qrText = document.getElementById('qr_text').value;
+    const qrDiv = document.getElementById('qr');
+    qrDiv.innerHTML = '';
+    QRCode.toCanvas(document.createElement('canvas'), qrText, function (error, canvas) {
+        if (error) console.error(error);
+        qrDiv.appendChild(canvas);
+    });
+}
+</script>
+
+</body>
+</html>
